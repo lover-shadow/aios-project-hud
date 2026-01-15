@@ -1,0 +1,116 @@
+{
+  "status": {
+    "phase": "Resonance (共振态)",
+    "entropy": 0.05,
+    "timestamp": "2026-01-16T05:28:15+0800"
+  },
+  "tasks": [
+    {
+      "text": "第一阶段：环境搭建与基础同步",
+      "status": "done",
+      "indent": 0
+    },
+    {
+      "text": "初始化 `sync_engine.py`",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "设置 `dashboard_data.json` 同步逻辑",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "启动 `run_hud.py` 服务器",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "第二阶段：本地化 (Localization)",
+      "status": "done",
+      "indent": 0
+    },
+    {
+      "text": "UI 标签汉化",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "日期与状态信息本地化",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "第三阶段：可视化演进 (G6)",
+      "status": "done",
+      "indent": 0
+    },
+    {
+      "text": "引入 AntV G6 引擎",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "实现基本的节点拖拽与缩放",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "第四阶段：交互强化 (Drawflow 3.0)",
+      "status": "done",
+      "indent": 0
+    },
+    {
+      "text": "切换至 Drawflow 框架",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "实现 n8n 风格锚点连线 (绿色输入 / 橙色输出)",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "实现 滚轮缩放",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "优化 点阵背景 (隐约可见)",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "第五阶段：深度集成",
+      "status": "pending",
+      "indent": 0
+    },
+    {
+      "text": "数据源切换至项目根目录",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "实现 侧边栏宽度拖拽调整 (UI/UX Pro Max)",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "修复 右侧 Mermaid 渲染问题",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "实现 指令回传闭环 (IDE 读取 command_buffer)",
+      "status": "done",
+      "indent": 1
+    },
+    {
+      "text": "完善 自动化部署脚本",
+      "status": "pending",
+      "indent": 1
+    }
+  ],
+  "plan": "# AIOS HUD 深度集成方案\n\n## 目标需求\n将 HUD 从单纯的展示工具演化为项目的 \"数字舰桥\"，与 IDE 内的开发工作紧密耦合。\n\n## 实施计划\n\n### 1. 物理位置重定位 [DONE]\n- 将 HUD 代码全部移入工程目录 `ui-dev/`。\n- 将任务与计划的数据源指向项目根目录 `task.md`。\n\n### 2. 画布架构定义 (Drawflow)\n- 使用 Drawflow 定义项目的高维拓扑。\n- 支持从 Mermaid 文本自动还原初期架构。\n\n### 3. 指令反馈闭环 [TODO]\n- HUD 聊天框发送的指令写入 `ui-dev/command_buffer.txt`。\n- 逸影通过观测此文件，实现跨界面交互。\n\n## 实时架构拓扑\n```mermaid\ngraph LR\n    IDE[AI IDE] -- 生成 --> TaskMD[task.md]\n    IDE -- 生成 --> PlanMD[implementation_plan.md]\n    TaskMD -- 同步 --> HUD[Project HUD]\n    PlanMD -- 同步 --> HUD\n    HUD -- 回传 --> CmdBuffer[command_buffer.txt]\n    CmdBuffer -- 观测 --> IDE\n```\n",
+  "architecture": "graph LR\n    IDE[AI IDE] -- 生成 --> TaskMD[task.md]\n    IDE -- 生成 --> PlanMD[implementation_plan.md]\n    TaskMD -- 同步 --> HUD[Project HUD]\n    PlanMD -- 同步 --> HUD\n    HUD -- 回传 --> CmdBuffer[command_buffer.txt]\n    CmdBuffer -- 观测 --> IDE"
+}

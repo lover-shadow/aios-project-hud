@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIOS HUD - Your AI sees what you see</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <!-- Drawflow -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jerosoler/Drawflow/dist/drawflow.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/gh/jerosoler/Drawflow/dist/drawflow.min.js"></script>
+    <!-- Mermaid & Marked -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+                <path
+                    d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z" />
+            </svg>
+            <span>AIOS HUD</span>
+            <span style="font-size:0.7rem; opacity:0.6; margin-left:8px;">Your AI sees what you see</span>
+        </div>
+
+        <!-- Main header actions removed to avoid duplication as they are on the canvas panel -->
+
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="live-indicator active"></div>
+                <span class="status-label">系统</span>
+                <span class="status-value">在线</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">相位</span>
+                <span class="status-value" id="status-phase">--</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">熵值</span>
+                <span class="status-value" id="status-entropy">--</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">时间</span>
+                <span class="status-value" id="status-time">--:--:--</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="panel" id="left-sidebar">
+            <div class="panel-header">
+                <button class="icon-btn-sm" onclick="toggleSidebar('left')">◀</button>
+                <span>任务协议</span>
+                <div class="header-spacer"></div>
+                <button class="icon-btn-sm" onclick="adjustSidebarScale('left', -1)">-</button>
+                <button class="icon-btn-sm" onclick="adjustSidebarScale('left', 1)">+</button>
+                <span class="progress-badge" id="task-progress">0%</span>
+            </div>
+            <div class="panel-content">
+                <ul class="task-list" id="task-list"></ul>
+            </div>
+        </aside>
+
+        <div class="resizer" id="resizer-left"></div>
+
+        <main class="panel" id="canvas-panel">
+            <div class="panel-header">
+                <span>架构画布</span>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="addNode()">➕ 节点</button>
+                    <button class="icon-btn" onclick="exportGraph()">💾 保存</button>
+                    <button class="icon-btn" onclick="clearCanvas()">🗑️ 清空</button>
+                </div>
+            </div>
+            <div id="drawflow" class="drawflow-container"></div>
+        </main>
+
+        <div class="resizer" id="resizer-right"></div>
+
+        <aside class="panel" id="right-sidebar">
+            <div class="panel-header">
+                <button class="icon-btn-sm" onclick="adjustSidebarScale('right', -1)">-</button>
+                <button class="icon-btn-sm" onclick="adjustSidebarScale('right', 1)">+</button>
+                <span>实施计划</span>
+                <div class="header-spacer"></div>
+                <button class="icon-btn-sm" onclick="toggleSidebar('right')">▶</button>
+            </div>
+            <div class="panel-content markdown-body" id="plan-content"></div>
+        </aside>
+    </div>
+
+    <footer>
+        <span style="color:var(--accent-blue); margin-right:10px;">></span>
+        <input type="text" class="chat-input" placeholder="输入指令与逸影交互..." onkeypress="handleChat(event)">
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

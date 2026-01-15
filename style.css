@@ -1,0 +1,491 @@
+/* HUD v3.3 - Premium Glassmorphism Theme */
+:root {
+    --bg-color: #0b0e14;
+    --glass-bg: rgba(22, 27, 34, 0.75);
+    --glass-border: rgba(240, 246, 252, 0.12);
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-orange: #f0883e;
+    --accent-glow: 0 0 15px rgba(88, 166, 255, 0.25);
+    --font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    --mono-font: 'JetBrains Mono', monospace;
+    --sidebar-width: 300px;
+    --header-height: 64px;
+    --dot-pattern: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 12px;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(88, 166, 255, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 100% 100%, rgba(188, 140, 255, 0.05) 0%, transparent 25%);
+}
+
+/* Header & Navbar */
+header {
+    height: var(--header-height);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand svg {
+    fill: var(--accent-blue);
+    filter: drop-shadow(0 0 8px var(--accent-blue));
+}
+
+.status-bar {
+    display: flex;
+    gap: 16px;
+    font-family: var(--mono-font);
+    font-size: 0.85rem;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+}
+
+.status-label {
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+
+.status-value {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+/* Workspace & Sidebars */
+.workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 0;
+}
+
+.panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.1s ease-out;
+    /* Smooth resizing */
+}
+
+aside.panel {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+}
+
+main.panel {
+    flex: 1;
+    margin: 0;
+    min-width: 0;
+}
+
+.panel-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: flex-start;
+    /* Change to start to group items */
+    gap: 12px;
+    /* Add gap */
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.panel-header .header-spacer {
+    flex: 1;
+    /* Push remaining items to the right */
+}
+
+.panel-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    scrollbar-width: thin;
+}
+
+/* Resizers */
+.resizer {
+    width: 10px;
+    cursor: col-resize;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 100;
+}
+
+.resizer::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 10%;
+    width: 2px;
+    height: 80%;
+    background: transparent;
+    border-radius: 1px;
+    transition: all 0.2s;
+}
+
+.resizer:hover::after,
+.resizer.dragging::after {
+    background: var(--accent-blue);
+    box-shadow: 0 0 12px var(--accent-blue);
+}
+
+/* Drawflow UI */
+.drawflow-container {
+    flex: 1;
+    background-color: #0d1117;
+    background-image: var(--dot-pattern);
+    background-size: 40px 40px;
+}
+
+.drawflow .drawflow-node {
+    background: #1c2128 !important;
+    border: 1px solid #444c56 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+    min-width: 120px !important;
+    /* No transition - causes drag lag */
+}
+
+.drawflow .drawflow-node:hover {
+    border-color: var(--accent-blue) !important;
+}
+
+.drawflow .drawflow-node.selected {
+    border: 2px solid var(--accent-blue) !important;
+    box-shadow: 0 0 20px rgba(88, 166, 255, 0.4) !important;
+}
+
+.drawflow .drawflow-node .node-content {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: #e6edf3 !important;
+    /* Light text for visibility */
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Input/Output Anchors - n8n style */
+.drawflow .drawflow-node .input,
+.drawflow .drawflow-node .output {
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    border: 2px solid #0d1117 !important;
+    transition: all 0.2s !important;
+}
+
+.drawflow .drawflow-node .input {
+    background: #3fb950 !important;
+    /* Green input */
+    left: -7px !important;
+}
+
+.drawflow .drawflow-node .output {
+    background: #f0883e !important;
+    /* Orange output */
+    right: -7px !important;
+}
+
+.drawflow .drawflow-node .input:hover,
+.drawflow .drawflow-node .output:hover {
+    transform: scale(1.3) !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Connection Lines */
+.drawflow .connection .main-path {
+    stroke: var(--accent-blue) !important;
+    stroke-width: 3px !important;
+    opacity: 0.7 !important;
+}
+
+.drawflow .connection .main-path:hover {
+    stroke-width: 4px !important;
+    opacity: 1 !important;
+}
+
+/* Context Menu */
+.drawflow-context-menu {
+    position: fixed;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 8px 0;
+    min-width: 160px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+}
+
+.drawflow-context-menu .menu-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: background 0.15s;
+}
+
+.drawflow-context-menu .menu-item:hover {
+    background: rgba(88, 166, 255, 0.15);
+}
+
+.drawflow-context-menu .menu-divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 4px 0;
+}
+
+
+/* Tasks UI */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    /* Text left, icon right */
+    align-items: flex-start;
+    /* Align icon and text at top */
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+}
+
+.task-text {
+    flex: 1;
+    word-break: break-word;
+    /* Ensure text wraps */
+    text-align: left;
+}
+
+/* Align task list items specifically */
+.task-list .task-item {
+    justify-content: space-between;
+}
+
+.task-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.checkbox-icon {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.task-status-in-progress .checkbox-icon {
+    border-color: var(--accent-blue);
+    background: rgba(88, 166, 255, 0.1);
+}
+
+.task-status-done .checkbox-icon {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-status-done .checkbox-icon::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.task-status-done .task-text {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Markdown & Mermaid */
+.markdown-body {
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.markdown-body pre {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.markdown-body code {
+    font-family: var(--mono-font);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.mermaid {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+/* Footer & Input */
+footer {
+    height: 54px;
+    margin-top: 12px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--mono-font);
+    font-size: 1rem;
+    outline: none;
+    padding: 0 10px;
+}
+
+/* Buttons */
+.icon-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: var(--accent-blue);
+}
+
+.icon-btn-sm {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 2px 8px;
+    transition: color 0.2s;
+}
+
+.icon-btn-sm:hover {
+    color: var(--accent-blue);
+}
+
+/* Animation */
+.live-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+.live-indicator.active {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4);
+    }
+
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(63, 185, 80, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(63, 185, 80, 0);
+    }
+}
+
+/* UI States */
+aside.collapsed {
+    width: 0 !important;
+    visibility: hidden;
+    border: none !important;
+}
+
+.resizer.hidden {
+    display: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}

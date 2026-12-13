@@ -40,7 +40,7 @@
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/aios-project-hud.git
+git clone https://github.com/AIOS-Lab/aios-project-hud.git
 cd aios-project-hud
 python run_hud.py
 ```
